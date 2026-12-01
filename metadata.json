@@ -1,0 +1,6 @@
+{
+  "name": "ResumePro - AI-Powered Resume Analyzer & Builder",
+  "description": "Analyze resumes, evaluate scores across 7 key criteria with ATS insights, get personalized AI recommendations, preview professional templates, and export complete Java Spring Boot project files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

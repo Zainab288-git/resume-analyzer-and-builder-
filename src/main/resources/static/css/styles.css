@@ -1,0 +1,209 @@
+/* ResumePro - White & Light Lavender Palette */
+:root {
+  --bg-primary: #FAF9FF;
+  --bg-card: #FFFFFF;
+  --lavender-light: #F3F0FF;
+  --lavender-border: #E4DCFD;
+  --lavender-primary: #7C3AED;
+  --lavender-hover: #6D28D9;
+  --lavender-dark: #4C1D95;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--lavender-border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--lavender-primary);
+}
+.brand-badge {
+  background: var(--lavender-light);
+  color: var(--lavender-dark);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--lavender-border);
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(180deg, #F5F2FF 0%, var(--bg-primary) 100%);
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1E1B4B;
+  margin-bottom: 16px;
+}
+.hero p {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+.btn-primary {
+  background: var(--lavender-primary);
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+}
+.btn-primary:hover {
+  background: var(--lavender-hover);
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  background: #ffffff;
+  color: var(--lavender-primary);
+  border: 1px solid var(--lavender-border);
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: var(--lavender-light);
+}
+
+/* Cards & Layout */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--lavender-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.04);
+}
+.card-header {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2E1065;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #F3F0FF;
+  padding-bottom: 10px;
+}
+
+/* Form Styles */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #D8B4FE;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.2s;
+}
+.form-control:focus {
+  border-color: var(--lavender-primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+textarea.form-control {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Tag Inputs */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.tag-badge {
+  background: var(--lavender-light);
+  color: var(--lavender-dark);
+  border: 1px solid var(--lavender-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Score Dashboard */
+.score-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 8px solid var(--lavender-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  background: #FAF5FF;
+}
+.score-number {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--lavender-primary);
+}
+.score-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}

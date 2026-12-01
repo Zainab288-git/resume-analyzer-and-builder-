@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumePro - Build a Stronger Resume with AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span>✨ ResumePro</span>
+        <span class="brand-badge">Spring Boot Edition</span>
+      </div>
+      <div>
+        <button class="btn-secondary" id="loadSampleBtn">Load Sample Fresher</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Build a Stronger Resume with AI</h1>
+      <p>Analyze your personal, educational, technical and project credentials with our Java Spring Boot 100-mark scoring algorithm. Get instant ATS compatibility feedback and personalized recommendations.</p>
+      <a href="#analyzerForm" class="btn-primary">Start Analyzing</a>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="container" style="padding-bottom: 80px;">
+    
+    <!-- Analyzer Form -->
+    <section id="analyzerForm" class="card">
+      <div class="card-header">1. Personal Information (10 Marks)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fullName" class="form-control" placeholder="e.g. Aarav Sharma" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" class="form-control" placeholder="aarav.sharma@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" class="form-control" placeholder="+91 9876543210" required>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="city" class="form-control" placeholder="e.g. Bengaluru" required>
+        </div>
+        <div class="form-group">
+          <label>LinkedIn Profile URL</label>
+          <input type="url" id="linkedInUrl" class="form-control" placeholder="https://linkedin.com/in/username">
+        </div>
+        <div class="form-group">
+          <label>GitHub Profile URL (Optional)</label>
+          <input type="url" id="gitHubUrl" class="form-control" placeholder="https://github.com/username">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Professional Summary</label>
+        <textarea id="summary" class="form-control" placeholder="2-3 sentence overview of your profile and technical focus..."></textarea>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="card">
+      <div class="card-header">2. Education (15 Marks)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>College / University Name *</label>
+          <input type="text" id="collegeName" class="form-control" placeholder="e.g. National Institute of Technology" required>
+        </div>
+        <div class="form-group">
+          <label>Degree *</label>
+          <input type="text" id="degree" class="form-control" placeholder="e.g. B.Tech / B.E. / BCA / MCA" required>
+        </div>
+        <div class="form-group">
+          <label>Branch / Specialization *</label>
+          <input type="text" id="branch" class="form-control" placeholder="e.g. Computer Science and Engineering" required>
+        </div>
+        <div class="form-group">
+          <label>Graduation Year *</label>
+          <input type="text" id="graduationYear" class="form-control" placeholder="e.g. 2025" required>
+        </div>
+        <div class="form-group">
+          <label>CGPA / Percentage *</label>
+          <input type="text" id="score" class="form-control" placeholder="e.g. 8.75 CGPA or 85%" required>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="card">
+      <div class="card-header">3. Skills (20 Marks)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Programming Languages (comma separated)</label>
+          <input type="text" id="progLanguages" class="form-control" placeholder="Java, Python, C++, JavaScript, SQL">
+        </div>
+        <div class="form-group">
+          <label>Technical Skills & Frameworks</label>
+          <input type="text" id="techSkills" class="form-control" placeholder="Spring Boot, React, REST APIs, Microservices">
+        </div>
+        <div class="form-group">
+          <label>Soft Skills</label>
+          <input type="text" id="softSkills" class="form-control" placeholder="Problem Solving, Team Leadership, Agile">
+        </div>
+        <div class="form-group">
+          <label>Tools & Technologies</label>
+          <input type="text" id="tools" class="form-control" placeholder="Git, GitHub, Docker, Postman, Maven, VS Code">
+        </div>
+      </div>
+    </section>
+
+    <!-- Submit Section -->
+    <div style="text-align: center; margin: 30px 0;">
+      <button id="analyzeBtn" class="btn-primary" style="padding: 16px 48px; font-size: 18px;">
+        🚀 Analyze Resume with Java Spring Boot
+      </button>
+    </div>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="card" style="display: none;">
+      <div class="card-header">Analysis Results Dashboard</div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center;">
+        <div class="score-circle">
+          <span class="score-number" id="totalScoreText">0</span>
+          <span class="score-label">OUT OF 100</span>
+        </div>
+        <div>
+          <h2 id="tierText" style="font-size: 24px; color: #4C1D95; margin-bottom: 8px;">Evaluation Tier</h2>
+          <p id="executiveSummary" style="color: #64748B; font-size: 15px; margin-bottom: 12px;"></p>
+          <div style="background: #F5F3FF; padding: 10px 16px; border-radius: 8px; display: inline-block; font-weight: 600; color: #6D28D9;">
+            ATS Compatibility Score: <span id="atsScoreText">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 30px; border-top: 1px solid #E4DCFD; padding-top: 20px;">
+        <h3 style="color: #2E1065; margin-bottom: 12px;">Category-Wise Score Breakdown</h3>
+        <div id="breakdownGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;"></div>
+      </div>
+
+      <div style="margin-top: 30px; border-top: 1px solid #E4DCFD; padding-top: 20px;">
+        <h3 style="color: #065F46; margin-bottom: 8px;">✅ Strengths</h3>
+        <ul id="strengthsList" style="padding-left: 20px; color: #1E293B;"></ul>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <h3 style="color: #92400E; margin-bottom: 8px;">💡 Personalized Improvement Suggestions</h3>
+        <ul id="suggestionsList" style="padding-left: 20px; color: #1E293B;"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
